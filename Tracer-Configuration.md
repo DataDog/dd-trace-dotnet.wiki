@@ -15,3 +15,29 @@ If a `TracerSettings` is not used, a new `Tracer` will call [`TracerSettings.Cre
 - an `EnvironmentConfigurationSource`
 - a `NameValueConfigurationSource` that wraps `ConfigurationManager.AppSettings` (.NET Framework only)
 - a `JsonConfigurationSource` that wraps the file `datadog.json`, if found
+
+```
+                                                         +-----------------------------+
+                                                         |                             |
+                  +--------------------------------------+   IConfigurationSource      +---------------------------+
+                  |                                      |                             |                           |
+                  |                                      +---+-------------------------+                           |
+                  |                                          |                                                     |
+                  |                                          |                                       +-------------v---------------+
+                  |                                          |                                       |                             |
+                  |                                          |                                       |  StringConfigurationSource  |
+                  |                                          |                                       |                             |
+                  |                                          |                                       +----+--------------------+---+
+                  |                                          |                                            |                    |
+                  |                                          |                                            |                    |
+                  |                                          |                                            |                    |
+                  |                                          |                                            |                    |
+                  |                                          |                                            |                    |
+                  |                                          |                                            |                    |
++-----------------v--------------+     +---------------------v-----+       +------------------------------v---+        +-------v------------------------+
+|                                |     |                           |       |                                  |        |                                |
+|  CompositeConfigurationSource  |     |  JsonConfigurationSource  |       |  EnvironmentConfigurationSource  |        |  NameValueConfigurationSource  |
+|                                |     |                           |       |                                  |        |                                |
++--------------------------------+     +---------------------------+       +----------------------------------+        +--------------------------------+
+
+```
