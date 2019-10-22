@@ -5,9 +5,9 @@ Different `IConfigurationSource` implementations represent multiple ways in whic
 - `NameValueConfigurationSource`, reads from a given `NameValueCollection`
 - `JsonConfigurationSource`, reads from a given JSON string or file
 
-Since environment variables and `NameValueCollection` can only store `string` values, `EnvironmentConfigurationSource` and `NameValueConfigurationSource` only implement `GetString()` and inherit from abstract `StringConfigurationSource`. This source contains the code required to parse strings and provides getters for the other supported types. For example [`StringConfigurationSource.GetInt32()`](https://github.com/DataDog/dd-trace-dotnet/blob/6702d60d8ad2b5cf1e793c53f5a5a291a15bf579/src/Datadog.Trace/Configuration/StringConfigurationSource.cs#L13) calls `GetString()` and then parses the result into an `Int32`.
+Since environment variables and `NameValueCollection` can only store `string` values, `EnvironmentConfigurationSource` and `NameValueConfigurationSource` only implement `GetString()` and inherit from abstract `StringConfigurationSource`. This source contains the code required to parse strings and provides getters for the other supported types. For example [`StringConfigurationSource.GetInt32()`](https://github.com/DataDog/dd-trace-dotnet/blob/6702d60d8ad2b5cf1e793c53f5a5a291a15bf579/src/Datadog.Trace/Configuration/StringConfigurationSource.cs#L13) calls `GetString()` and parses the result into an `Int32`.
 
-`JsonConfigurationSource` doesn't need to use the parsing code in `StringConfigurationSource` because JSON can store these values types directly.
+`JsonConfigurationSource` doesn't need to use the parsing code in `StringConfigurationSource` because JSON can store these types directly.
 
 `CompositeConfigurationSource` is a special source which is composed of a list of `IConfigurationSource`. When getting a value from a `CompositeConfigurationSource`, it will iterate through the list until it finds a source that contains the specified key. The order of the underlying source is important as it determines precedence.
 
